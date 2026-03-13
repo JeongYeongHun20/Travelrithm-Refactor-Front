@@ -1,0 +1,24 @@
+'use client';
+import {Box, Typography} from "@mui/material"
+import CircleIcon from '@mui/icons-material/Circle';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import Walkicon from '@mui/icons-material/DirectionsRunOutlined';
+
+
+const WalkPlanIcon = () => {
+
+    return (
+    <Box sx={{display:'flex', flexDirection:'row', marginLeft:'5rem'}}>
+        <Box sx={{display:'flex', flexDirection:'column'}}>
+            {Array.from({ length: 14 }).map((_, index) => (
+                <CircleIcon key={index} sx={{ color: 'black', width: '0.2rem', height: '0.2rem', marginBottom: index === 13 ? '0' : '0.2rem', marginLeft: '1.5rem', marginTop: index === 0 ? '5rem' : '0.2rem'}}/>))}                        
+            <ArrowDropDownIcon sx={{marginLeft: '0.9rem'}}/>
+        </Box>
+        <Walkicon sx={{marginTop:'8.5rem'}}/>
+        <Typography sx={{fontSize:'0.9rem', marginTop:'8.6rem'}}>도보 10분</Typography>
+    </Box>
+
+    )
+}
+
+export default WalkPlanIcon;
