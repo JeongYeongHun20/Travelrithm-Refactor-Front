@@ -11,12 +11,17 @@ import MainCarousel from "@/components/Carousel/MainCarousel"
 import TripCarousel from "@/components/Carousel/TripCarousel"
 import SearchIcon from '@mui/icons-material/Search'
 import { useRouter } from "next/navigation"
+import { useUserStore } from "@/store/useUserStore";
 
-export default function MainClient({ initialUser }: { initialUser: any }) {
+
+export default function MainClient() {
     const [search, setSearch] = useState('');
-    const [user] = useState(initialUser);
     const router = useRouter();
-
+   
+    const user = useUserStore((state) => state.user);
+    if (!user) {
+        return <div>로그인 정보가 없습니다. 다시 로그인해 주세요.</div>;
+    }
     const searchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearch(event.target.value)
     }

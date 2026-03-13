@@ -42,23 +42,23 @@ const Bucket = () => {
     },[])
 
     const getUser = async() => {
-        const res = await api.get(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/users/myPage`)
+        const res = await api.get(`/users/myPage`)
         setUser(res.data)
     }
 
     const getMyPlan = async() => {
-        const res = await api.get(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/plan/myPlans`)
+        const res = await api.get(`/plan/myPlans`)
         console.log(res.data)
         setPlans(res.data)
     }
 
     const getPost = async () => {
-        const res = await api.get(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/post/myPlans`)
+        const res = await api.get(`/post/myPlans`)
         setPosts(res.data)
     }
 
     const getScrapPost = async () => {
-        const res = await api.get(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/post/myScrap`)
+        const res = await api.get(`/post/myScrap`)
         setScrap(res.data)
     }
 

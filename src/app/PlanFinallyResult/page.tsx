@@ -262,7 +262,7 @@ const PlanFinallyResult = () => {
             itemList : finallyInfo.selectedPlaces,
             transportMode: travelInfo.movement
         }
-        const res = await api.post(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/generator/dayMap2`, data)
+        const res = await api.post(`/generator/dayMap2`, data)
 
         console.log("res data ==>",res.data)
         setData(res.data)

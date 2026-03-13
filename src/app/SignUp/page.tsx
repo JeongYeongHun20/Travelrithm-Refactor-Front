@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import PersonIcon from '@mui/icons-material/Person';
 import LockIcon from '@mui/icons-material/Lock';
 import EmojiEmotionsIcon from '@mui/icons-material/EmojiEmotions';
-import axios, { AxiosError } from "axios";
+import api, {AxiosError} from "@/axios/api"
 
 
 const SignUp = () => {
@@ -58,12 +58,12 @@ const handleSignUp = async () => {
         }
 
         try {
-            const response = await axios.post(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/api/users`, { email:email, password:password, name:email, nickname:nickname, socialType: "LOCAL"});
+            const response = await api.post(`/users/local`, { email:email, password:password, name:email, nickname:nickname, socialType: "LOCAL"});
 
             alert("회원가입 성공: " + response.data.nickname);
             router.replace('/');
         } catch (error) {
-            const err = error as AxiosError<ErrorResponse>;
+            const err = error as  AxiosError<ErrorResponse>;
 
             const errorMessage = err.response?.data?.message || "알 수 없는 오류입니다.";
 

@@ -23,7 +23,7 @@ const UserUploadPlan = () => {
     const getPlanDetail = async () => {
         if (!postId) return;
         try {
-          const res = await api.get(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/post/${postId}`)
+          const res = await api.get(`/post/${postId}`)
           console.log('플랜 상세 ', res.data)
           setPlanDetail(res.data)
           setCurrentScrapCount(res.data.scrapCount) 

@@ -10,9 +10,10 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css"
 import "slick-carousel/slick/slick-theme.css"
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "@/axios/api"
 import { useRouter } from "next/navigation";
 import Link from 'next/link';
+import { useUserStore } from "@/store/useUserStore";
 
 
 const ex = [
@@ -27,7 +28,7 @@ const ex = [
 
 export default function Home() {
   const router = useRouter()
-
+  const {setUser} = useUserStore();
   
   
   const [id, setId] = useState('')
@@ -49,7 +50,8 @@ export default function Home() {
   }
 
   const onLogin = async() => {
-    const data = await axios.post(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/api/auth/login`, {username: id, password: pass})
+    const user = await api.post(`/auth/login`, {username: id, password: pass})
+    setUser(user.data);
     router.push('/Main')
   }
 

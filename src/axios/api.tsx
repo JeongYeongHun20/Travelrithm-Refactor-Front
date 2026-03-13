@@ -1,9 +1,8 @@
-import axios from 'axios';
-
+import axios, { AxiosError } from 'axios';
 const LOGIN_PAGE = '/';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_LOCAL_BACK_KEY,
+  baseURL: `${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/api`,
   withCredentials: true, 
 });
 
@@ -26,5 +25,5 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
+export { AxiosError };
 export default api;

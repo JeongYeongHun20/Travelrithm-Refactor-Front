@@ -254,7 +254,7 @@ const PlanResult = () => {
             fatigue : travelInfo.fatigue,
             transportMode : travelInfo.movement
         }
-        const res = await api.post(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/generator/dayMap`, data)
+        const res = await api.post(`/generator/dayMap`, data)
 
         console.log(res.data)
         setData(res.data)

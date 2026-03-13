@@ -33,7 +33,7 @@ const Write = () =>{
             planId: selectedPlan == '' ? null : selectedPlan 
         }
 
-        const res = await api.post(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/post/createPost`, data)
+        const res = await api.post(`/post/createPost`, data)
         router.push('/Community')
         console.log(res)
     }

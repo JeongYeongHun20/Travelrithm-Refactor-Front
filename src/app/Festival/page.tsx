@@ -32,7 +32,7 @@ const Festival = () => {
   },[selectedRegion])
 
   const searchFestival = async() => {
-    const data = await api.get(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/api/festivals/calendar`)
+    const data = await api.get(`/festivals/calendar`)
 
     const festivalData = transformEvents(data.data)
     setFestiData(festivalData)

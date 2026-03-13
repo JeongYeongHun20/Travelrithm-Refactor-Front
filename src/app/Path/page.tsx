@@ -3,7 +3,6 @@ import api from "@/axios/api"
 import TopNavbar from "@/components/Buttons/ButtonAppbar"
 import useKakaoLoader from "@/components/KakaoMap/UseKakaoMap"
 import { Box, Button, List, ListItem, ListItemButton, ListItemText, TextField, Typography } from "@mui/material"
-import axios from "axios"
 import { useState } from "react"
 import { Map, MapMarker, Polyline } from "react-kakao-maps-sdk"
 
@@ -110,7 +109,7 @@ const Path = () => {
             destination : `${mapEnd.lng},${mapEnd.lat}`,
             priority : "RECOMMEND"
         }
-        const res = await api.post(`${process.env.NEXT_PUBLIC_LOCAL_BACK_KEY}/api/mobility/path`, data)
+        const res = await api.post(`/mobility/path`, data)
         const roads = res.data.routes[0].sections[0].roads;
         console.log(res.data.routes[0].summary.bound)
         const linePath:{ lat: number; lng: number }[] = [];
